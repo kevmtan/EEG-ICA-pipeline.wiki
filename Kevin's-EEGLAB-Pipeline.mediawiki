@@ -6,6 +6,7 @@ This pipeline is very computationally intensive, and requires the use of an HPC 
 
 Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – code is not actively maintained</u>!
 
+[[https://github.com/kevmtan/EEGpipeline/blob/master/Pics/beforeAfter.png]]
 
 == Setup ==
 This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session.
