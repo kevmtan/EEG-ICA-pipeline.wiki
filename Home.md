@@ -1,0 +1,1 @@
+[Guide for Kevin's EEGLAB pipeline](http://www.psy.cmu.edu/eeg-wiki/index.php/Kevin%27s_EEGLAB_Pipeline)
