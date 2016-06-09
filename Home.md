@@ -5,7 +5,7 @@ The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA
 This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
 
 # Setup
-This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session.
+This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome] (Psych-O) cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session.
 
 ## Installation instructions
 * Install latest EEGLAB in your user MATLAB directory
