@@ -1,6 +1,6 @@
 This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session.
 
-=== Installation instructions ===
+== Installation instructions ==
 * Install latest EEGLAB in your user MATLAB directory
 * Run EEGLAB and install the required plugins (GUI method highly recommended)
 ** Click <code>File > Manage EEGLAB extensions > Data import extensions</code> then install: 
@@ -17,7 +17,7 @@ This guide and its code are tailored for .bdf recordings from CMU Psych's BioSem
 
 '''NOTE:''' The supplied code will need editing to match your directory structure, filenames, and preferred parameters. Newer versions of the above may also require changes in the code. For example, AMICA functions change names for each version, so that would need to be updated.
 
-=== EEGLAB settings === 
+== EEGLAB settings == 
 [https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/settings.png [[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/settings.png]]]
 The image above shows the settings that should be used for preprocessing and single-subject analysis. However, the functions in the supplied code will apply custom EEGLAB settings. It's best to check your settings each time you start EEGLAB: <code> File > Memory and other options</code>
 * DISABLE "use single precision", as double precision computation is essential because round off in single precision quickly destroys any natural commutativity of the linear operations ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). 
