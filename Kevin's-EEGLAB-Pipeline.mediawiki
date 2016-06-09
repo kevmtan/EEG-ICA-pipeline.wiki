@@ -4,7 +4,7 @@ The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA
 
 This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
 
-Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only. <u>Code is not actively maintained</u>!
+Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – code is not actively maintained</u>!
 
 
 == Setup ==
