@@ -1,4 +1,4 @@
-This is the guide for Kevin Tan's EEGLAB pipeline for ICA-based preprocessing and source-localization. The pipeline is designed for ERP analyses, but can be modified for any epoch-based analysis. Preprocessing is fully-automated, while source localization can be fully- or semi-automated.
+Kevin Tan's EEGLAB pipeline performs ICA-based preprocessing and source-localization. The pipeline is designed for ERP analyses, but can be modified for any epoch-based analysis. Preprocessing is fully-automated, while source localization can be fully- or semi-automated.
 
 The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA decomposition and source-localization 3) late-stage preprocessing that readies data for further analyses (e.g. EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_02:_STUDY_Creation study structure]). The second and third stages are run separately so that data processing can be optimized for each purpose. 
 
