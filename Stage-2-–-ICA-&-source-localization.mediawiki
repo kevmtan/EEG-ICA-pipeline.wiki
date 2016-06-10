@@ -55,7 +55,7 @@ In this pipeline, channel removal is highly recommended before ICA for several r
 == ICA procedure ==
 ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3. For faster preprocessing, ICA can be run just once.
 
-A detailed tutorial on ICA for EEG can be found in [http://sccn.ucsd.edu/wiki/Chapter_09:_Decomposing_Data_Using_ICA EEGLAB documentation].
+A detailed tutorial on ICA for EEGLAB can be found in [http://sccn.ucsd.edu/wiki/Chapter_09:_Decomposing_Data_Using_ICA documentation].
 
 === ICA parameters ===
 : Both ICA runs have separate sets of parameters: AMICA (ICA algorithm), FASTER (statistical artifactual IC detection), MARA (classification-based artifactual IC detection). Included in the function are my preferred values for each ICA run, tailored for CMU Psy's BioSemi.
