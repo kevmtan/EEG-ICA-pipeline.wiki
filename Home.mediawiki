@@ -2,7 +2,7 @@
 
 The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA decomposition and source localization 3) late-stage preprocessing that readies data for further analyses (e.g. EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_02:_STUDY_Creation study structure]). The 2nd and 3rd stages are run separately so that data processing can be optimized for each purpose.
 
-Extensive algorithmic and theoretical description can be found on the pages listed to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' (not actively maintained)</u>!
+Extensive algorithmic and theoretical description can be found on the pages listed to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' but is not actively maintained!
 
 Use of this pipeline for research purposes can be found in [http://tarrlabwiki.cnbc.cmu.edu/images/b/b1/KevinTan_SANS2016_ObjectValence.pdf Tan & Tarr (2016)]. 
 
@@ -11,7 +11,7 @@ Channel-space EEG epochs before (left) and after (right) artifactual IC subtract
 
 ===Important Information===
 
-Use this pipeline at your own risk! Absolutely no guarantees are made, and the author is not responsible for any unfavorable outcomes that may result. The supplied code is for illustrative purposes only, and is not actively maintained.
+Use this pipeline at your own risk! Absolutely no guarantees are made, and the author is not responsible for any unfavorable outcomes that may result. The supplied code should be used for illustrative purposes only.
 
 This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
