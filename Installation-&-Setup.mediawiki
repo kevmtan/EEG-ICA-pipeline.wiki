@@ -10,7 +10,7 @@ This guide and its code are tailored for .bdf recordings from CMU Psych's BioSem
 *** MARA (Multiple Artifact Rejection Algorithm; [http://behavioralandbrainfunctions.biomedcentral.com/articles/10.1186/1744-9081-7-30 Winkler et al., 2011])
 *** PrepPipeline ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015])
 *** firfilt (Finite Impulse Response Filter; [http://home.uni-leipzig.de/~biocog/eprints/widmann_a2015jneuroscimeth250_34.pdf Widmann et al., 2015])
-*** fitTwoDipoles ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22] Piazza et al., 2016)
+*** fitTwoDipoles ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016])
 *** AMICA* (Adaptive Mixture ICA; [http://sccn.ucsd.edu/~jason/amica_a.pdf Palmer et al., 2011])
 *** FASTER* ([http://www.sciencedirect.com/science/article/pii/S0165027010003894 Nolan et al., 2011])
 *** * If they do not appear in the GUI, manually install [http://sccn.ucsd.edu/~jason/amica_web.html AMICA] & [https://sourceforge.net/projects/faster/ FASTER] to your EEGLAB plugin directory
