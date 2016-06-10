@@ -115,20 +115,26 @@ Source localization can be fully- or semi-automated. Procedures that can be done
 === DIPFIT setup ===
 : The following should be performed prior to running DIPFIT. A detailed tutorial on DIPFIT can be [http://sccn.ucsd.edu/wiki/A08:_DIPFIT found here]. As always, parameters for DIPFIT can be found in the wrapper.
 
-==== Choose a head model ====
-: The pipeline uses a 4-shell spherical head model by default. This is less accurate but more stable (e.g. less sensitive to discrepancies in electrode location and individual head anatomy) than the more sophisticated head models available. Custom head models can be made from anatomical MRIs of subjects. The use of custom head models and accurate electrode location digitization can result in accuracy of up to ~12mm. EEG systems with more electrodes also results in greater localization accuracy ([http://link.springer.com/article/10.1007%2Fs10548-012-0274-6 Acar & Makeig, 2013]
+====  Choose a head model ====
+:: The pipeline uses a 4-shell spherical head model by default. This is less accurate but more stable (e.g. less sensitive to discrepancies in electrode location and individual head anatomy) than the more sophisticated head models available. Custom head models can be made from anatomical MRIs of subjects. The use of custom head models and accurate electrode location digitization can result in accuracy of up to ~12mm. EEG systems with more electrodes also results in greater localization accuracy ([http://link.springer.com/article/10.1007%2Fs10548-012-0274-6 Acar & Makeig, 2013]
 
-==== Co-register channel positioning ====
-: If you recorded (digitized) the location of subject electrode positions, you should co-register them with the standard electrode positions. This is explained in detail in the DIPFIT guide linked above.
+====  Co-register channel positioning ====
+:: If you recorded (digitized) the location of subject electrode positions, you should co-register them with the standard electrode positions. This is explained in detail in the DIPFIT guide linked above.
 
 === Run DIPFIT ===
 If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the DIPFIT will run fully-automated. If you've enabled manual identification of dual-dipoles (on by default, explained below), the DIPFIT model will not be saved to a separate .mat file. If manual identification is disabled, the DIPFIT model will be saved in a .mat file, ready to be imported in Stage 3. 
 
-=== Identification of dual-dipole ICs ===
-:<blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png [[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png]]]<br> Scalp rojections of ICs. Top row ICs appear to originate from dual-dipoles, and have been fitted with bilateral dipoles. Bottom row ICs appear to originate from single dipoles, and have been fitted for single dipoles. Colors indicate IC weights. Dots represent dipole locations, and their lines represent dipole moment direction.</blockquote>
+==== Identification of dual-dipole ICs ====
+::<blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png [[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png]]]<br> Scalp rojections of ICs. Top row ICs appear to originate from dual-dipoles, and have been fitted with bilateral dipoles. Bottom row ICs appear to originate from single dipoles, and have been fitted for single dipoles. Colors indicate IC weights. Dots represent dipole locations, and their lines represent dipole moment direction.</blockquote>
 
-: In a decomposition, some ICs produce scalp projections that resemble dual-dipoles (almost always bilateral). By default, DIPFIT only fits ICs for single dipoles. Dual-dipole ICs can be identified manually after the initial DIPFIT run (this is the default in the pipeline). To do this, open the .set EEGLAB file produced after DIPFIT. 
-:* Plot the IC scalp projections: <code>Plot >  Component maps > In 2-D</code>.
-:* Identify ICs with scalp maps that appear to originate from dual-dipoles
-:* Manually re-fit these ICs using two dipoles: <code>Tools > Locate dipoles using DIPFIT > Fine fit (iterative)</code>
-:** This is explained in detail [http://sccn.ucsd.edu/wiki/A08:_DIPFIT#Interactive_fine-grained_fitting here]
+:: In a decomposition, some ICs produce scalp projections that resemble dual-dipoles (almost always bilateral). By default, DIPFIT only fits ICs for single dipoles. Dual-dipole ICs can be identified manually after the initial DIPFIT run (this is the default in the pipeline): 
+::* open the dataset produced after DIPFIT <code>*_DIPFIT.set</code>. 
+::* Plot the IC scalp projections: <code>Plot >  Component maps > In 2-D</code>.
+::* Identify ICs with scalp maps that appear to originate from dual-dipoles
+::* Manually re-fit these ICs using two dipoles: <code>Tools > Locate dipoles using DIPFIT > Fine fit (iterative)</code>
+::** This is explained in detail [http://sccn.ucsd.edu/wiki/A08:_DIPFIT#Interactive_fine-grained_fitting here]
+::* After re-fitting, save the <code>EEG.dipfit</code> struct to a .mat file, this will be imported during Stage 3. 
+::* Save the whole dataset: <code>File > Save current dataset as</code>
+
+: Alternatively, dual-dipole ICs can be automatically identified using the fitTwoDipoles plugin ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016]). This is not yet implemented in the code; feel free to edit it to do so.
+
