@@ -17,7 +17,6 @@ This guide and its code are tailored for .bdf recordings from CMU Psych's BioSem
 
 '''Path Setup'''
 
-
 Add the EEG base directory and PrepPipeline base+subdirectories to your Matlab path. "Save as" this path to your home MATLAB folder (or somewhere accessible). The default Matlab path is protected in Psych-O, so you'll have to manually load it each time you start Matlab: <code>cd('yourpathfolder'); path(pathdef);</code>
 
 '''NOTE:''' The supplied code will need editing to match your directory structure, filenames, and preferred parameters. Newer versions of the above may also require changes in the code. For example, AMICA functions change names for each version, so that would need to be updated.
