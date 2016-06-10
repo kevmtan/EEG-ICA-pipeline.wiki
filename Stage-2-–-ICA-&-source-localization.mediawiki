@@ -57,6 +57,8 @@ In this pipeline, channel removal is highly recommended before ICA for several r
 == ICA procedure ==
 ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3.
 
+For faster preprocessing, ICA can be run once
+
 === ICA parameters ===
 : Both ICA runs have separate sets of parameters: AMICA (ICA algorithm), FASTER (statistical artifactual IC detection), MARA (classification-based artifactual IC detection). Included in the function are my preferred values for each ICA run, tailored for CMU Psy's BioSemi.
 
@@ -72,7 +74,9 @@ ICA is performed twice for the best possible decomposition. The first ICA run is
 : The number of ICs the data length supports can be calculated by: 
 :: <code> maxIC = floor(sqrt(size(EEG.data(:, :), 2) / kVal));</code>
 
-: The number of (time) frames required per IC is represented by the parameter kVal. This number increases exponentially as the number of channels/dimensions increases. For CMU Psy's BioSemi, I recommend 30, but more would be needed for, say, a 256ch system. 
+: The number of (time) frames required per IC is represented by the parameter kVal. This number increases exponentially as the number of channels/dimensions increases. For CMU Psy's BioSemi, I recommend 30, but more would be needed for, say, a 256ch system.
+
+: If the data length is too short to support full-dimension decomposition, PCA dimension reduction is performed to reduce dimensionality to </code>maxIC</code>
 
 === Initial AMICA run ===
 : The first AMICA run is to identify sections of data that produce non-stereotyped "one-of-a-kind" artifactual ICs (e.g. sudden impedance shifts, extreme muscle activity). This run should be performed on uncleaned data. AMICA data rejection should not be enabled.
@@ -85,9 +89,20 @@ These artifacts reduce the number of neurogenic ICs despite not contributing muc
 : ICs representing stereotyped artifacts will not be used for epoch rejection. Epochs containing stereotyped artifacts should not be removed, as they are often numerous, and can be easily cleaned. Keeping these epochs improves the decomposition quality of the second ICA run, as stereotyped artifacts are represented by a relatively small number of ICs, yet account for the vast majority of artifacts.
 
 === Epoch rejection === 
-
-: Aside from stereotyped ICs, activation of the initial AMICA run's ICs are used for epoch rejection. Epoch rejection uses statistical thresholding for the following parameters. These are evaluated, using different parameter values, for individual ICs and all ICs (params are found in the wrapper function)
+: Activity of the initial AMICA run's ICs are used for epoch rejection, aside from the aforementioned stereotyped ICs. Epoch rejection uses statistical thresholding for the following parameters. These are evaluated, using different parameter values, for individual ICs and all ICs. The all-IC thresholds are very liberal, since the goal is to find data that "generate" specific artifactual ICs. 
 :* Max and min amplitude (absolute threshold)
 :* Amplitude improbability
 :* Temporal kurtosis
 :* Spectral power of ECG-associated frequencies (disabled; muscle noise is stereotyped)
+
+=== Final AMICA run ===
+: AMICA is run a final time after epoch rejection. AMICA also has its own data rejection scheme, is used in the pipeline for further data cleaning. In the pipeline, data that did not fit AMICA's model (≥ 5 SDs) are removed at early iterations (every 3 iterations starting at iteration 4). These values can be changed in the wrapper. Similar methods were used in [http://www.sciencedirect.com/science/article/pii/S2213158214001429 Rissling et al. (2014)]. The resulting ICA weights matrices will be used for source localization & all further processing/analyses (Stage 3).
+
+== Identify all artifactual ICs ==
+It's best to tag artifactual ICs prior to equivalent dipole fitting. Dipole fitting is computationally intensive and there's no point in localizing artifactual ICs. Change parameters to be more liberal or conservative depending on your needs. 
+
+=== Classify ICs using MARA ===
+: MARA is a linear classifier that identifies artifactual ICs ([http://behavioralandbrainfunctions.biomedcentral.com/articles/10.1186/1744-9081-7-30 Winkler et al., 2011]). It extracts EEG features in the spectral, spatial, and temporal domains to use for classification. Binary classification or posterior probability can be used (changeable in wrapper).
+
+=== Identify remaining ICs with FASTER ===
+: MARA was trained on EEG systems with fewer electrodes, so often some artifactual ICs are missed. FASTER uses z-score thresholds to identify bad ICs. Features used are: median gradient, spatial kurtosis, Hurst exponent, and EOG/ECG correlation. The included z-score thresholds are very conservative as MARA has already been performed.  
