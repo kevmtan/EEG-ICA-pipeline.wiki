@@ -75,4 +75,19 @@ ICA is performed twice for the best possible decomposition. The first ICA run is
 : The number of (time) frames required per IC is represented by the parameter kVal. This number increases exponentially as the number of channels/dimensions increases. For CMU Psy's BioSemi, I recommend 30, but more would be needed for, say, a 256ch system. 
 
 === Initial AMICA run ===
-: The first AMICA run is to find sections of data that produce non-stereotyped "one-of-a-kind" artifactual ICs (e.g. sudden impedance shifts, extreme muscle activity). These artifacts reduce the number of neurogenic ICs despite not contributing much to overall artifact rejection. Data that results in stereotyped ICs (e.g. EOG, ECG) 
+: The first AMICA run is to identify sections of data that produce non-stereotyped "one-of-a-kind" artifactual ICs (e.g. sudden impedance shifts, extreme muscle activity). This run should be performed on uncleaned data. AMICA data rejection should not be enabled.
+
+These artifacts reduce the number of neurogenic ICs despite not contributing much to overall artifact rejection. 
+
+=== Identify stereotyped artifactual ICs ===
+: The initial AMICA run's ICs are evaluated for stereotyped artifactual ICs by calculating their mutual information with the EOG and ECG channels. ICs with mutual information ≥ 3 SDs above average are identified as stereotyped ICs (can be changed in wrapper params).
+
+: ICs representing stereotyped artifacts will not be used for epoch rejection. Epochs containing stereotyped artifacts should not be removed, as they are often numerous, and can be easily cleaned. Keeping these epochs improves the decomposition quality of the second ICA run, as stereotyped artifacts are represented by a relatively small number of ICs, yet account for the vast majority of artifacts.
+
+=== Epoch rejection === 
+
+: Aside from stereotyped ICs, activation of the initial AMICA run's ICs are used for epoch rejection. Epoch rejection uses statistical thresholding for the following parameters. These are evaluated, using different parameter values, for individual ICs and all ICs (params are found in the wrapper function)
+:* Max and min amplitude (absolute threshold)
+:* Amplitude improbability
+:* Temporal kurtosis
+:* Spectral power of ECG-associated frequencies (disabled; muscle noise is stereotyped)
