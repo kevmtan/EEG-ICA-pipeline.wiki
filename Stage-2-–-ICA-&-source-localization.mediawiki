@@ -1,13 +1,13 @@
 This pipeline uses [https://en.wikipedia.org/wiki/Independent_component_analysis Independent Components Analysis] (ICA) for artifact rejection and source localization. This is implemented in the function <code>procICAdipfit.m</code>, which is meant to be called by its wrapper, <code>procICAdipfit_wrapper.m</code>. The wrapper contains the many parameters used in the main function.
 
-== Theoretical Background ==
+= Theoretical Background =
 ICA is a blind source-separation technique that is widely used to decompose distinct neurogenic and artifactual sources of EEG activity (Delorme et al., [http://www.sciencedirect.com/science/article/pii/S1053811906011098 2007], [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 2012]). Independent components (ICs) have been shown to arise from synchronous activity in distinct cortical patches, despite being blind to electrode locations and source conduction patterns ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). As such, neurogenic EEG IC sources are accurately modeled using one (lateralized) or two (bilateralized) equivalent dipoles. Moreover, compared to non-decomposed data (e.g. scalp projections of ERP components or condition contrasts), equivalent dipole fitting of IC scalp projections results in much lower residual variance (often under 10%), suggesting markedly greater accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]).
 
 For ICA decomposition, the [http://sccn.ucsd.edu/~jason/amica_web.html AMICA] algorithm is used, which has been shown to result in the greater mutual information reduction and dipolarity than competing algorithms for EEG data ([http://sccn.ucsd.edu/~jason/amica_a.pdf Palmer et al., 2011]). For source localization, EEGLAB's DIPFIT plugin is used for equivalent dipole fitting of IC scalp projections ([https://www.cs.tau.ac.il/~nin/Courses/Seminar14a/FieldTrip.pdf Oostenveld et al., 2011]).
 
-== Initial Setup ==
+= Initial Setup =
 
-=== Path & Directories ===
+== Path & Directories ==
 The top of <code>procICAdipfit_wrapper.m</code> contains path and directory parameters. The wrapper takes subject # as an input, and assumes that your directory and filename structure is based on subject #. This can be changed in the code.
 
 * Edit the path directory to match the location of your custom path file
@@ -15,7 +15,7 @@ The top of <code>procICAdipfit_wrapper.m</code> contains path and directory para
 ** Input the directory of your PREP file (<code>procPREP.m</code> should've made a PREP subdir in the subject dir)
 ** Input the directory where the ICA & final datasets will be saved (separate subdirs will be made here)
 
-=== Epoch & Channel parameters ===
+== Epoch & Channel parameters ==
 
 The channel parameters are optimized for CMU Psych's BioSemi. Epoch parmeters depend on your paradigm
 
@@ -23,25 +23,26 @@ The channel parameters are optimized for CMU Psych's BioSemi. Epoch parmeters de
 * <code>p.epMin</code> - epoch start (seconds before trigger)
 * <code>p.epMax</code> - epoch end (seconds after trigger)
 
-==Procedure==
+=Procedure=
 
 Data preprocessing for optimized ICA decomposition differs from what is optimal for experimental analysis. This is why the ICA (stage 2) and final (stage 3) preprocessing stages are run separately.
 
-=== Load PREP'd EEG data ===
+== Load PREP'd EEG data ==
 Load the output from <code>procPREP.m</code>. The processing done in PREP has been shown to improve ICA decomposition, especially it's scalp-average robust referencing procedure ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). The included functions require data that has been run through PREP. 
 
-=== High-pass filter data at 1-2 Hz ===
+== High-pass filter data at 1-2 Hz ==
 Data should be high-pass filtered at 1–2Hz for optimal ICA decomposition ([https://www.researchgate.net/publication/281290619_On_the_influence_of_high-pass_filtering_on_ICA-based_artifact_reduction_in_EEG-ERP Winkler et al., 2015]). However, high-pass filtering over 0.1 Hz has been shown to induce distortions in ERP data ([http://journal.frontiersin.org/article/10.3389/fpsyg.2012.00131/full Rousselet et al., 2011]); one of the reasons why stage 2 and stage 3 are run separately. Data should be high-passed prior to epoching.
 
-=== Epoch no baseline correction ===
+== Epoch no baseline correction ==
 I prefer data to be epoched to the experimental trials for ICA. This way, ICA is only fed data from when the subjects were performing the experimental task, which is when the cognitive/neural processes of interest are most likely to occur. Furthermore, much "artifactual" activity (e.g. blinking, stretching, and mindwandering) occurs between trials, runs, and blocks. Compared to continuous data, ICA performed on epoched data may better discern the neural processes of interest (e.g. more neurogenic ICs), and will likely devote less ICs to artifactual activity.
 
 Do not perform baseline correction prior to ICA, as this can affect decomposition quality (http://www.sciencedirect.com/science/article/pii/S1053811908012895 Groppe et al., 2010).
 
-=== Channel removal ===
-* Remove PREP-interpolated channels; they do not add to data rank, and can adversely affect ICA
-** These can be re-interpolated after ICA and artifactual IC subtraction
-* Remove mastoids (if recorded). They don't add much to the dataset since they're not used as a reference,nor have standardized electrode locations. The more channels there are, the more data is needed for ICA
+== Channel removal ==
+=== Remove PREP-interpolated channels ===
+They do not add to data rank, and can adversely affect ICA. These can be re-interpolated after ICA and artifactual IC subtraction
+=== Remove mastoids (if recorded) ===
+They don't add much to the dataset since they're not used as a reference,nor have standardized electrode locations. The more channels there are, the more data is needed for ICA
 ** Mastoids will improve source localization only if their locations are recorded. Don't remove if so
 * Temporarily remove one scalp channel to compensate for average reference rank deficiency
 ** Cz is used by default. The data recorded by Cz is least "irreplacable" as it is surrounded by other electrodes at all sides, which also makes it easily interpolated after ICA & IC subtraction.
