@@ -5,7 +5,7 @@ The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA
 Extensive step-by-step and theoretical description can be found on the pages listed to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – code is not actively maintained</u>!
 
 <blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/beforeAfter_1.png [[https://github.com/kevmtan/EEGpipeline/blob/master/Pics/beforeAfter_1.png]]]
-Channel-space EEG epochs before (left) and after (right) artifactual IC subtraction in stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts have been cleaned from the data.</blockquote>
+Channel-space EEG epochs before (left) and after (right) artifactual IC subtraction in stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts from the data.</blockquote>
 
 
 '''NOTES & DISCLAIMERS''' 
