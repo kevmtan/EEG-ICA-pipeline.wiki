@@ -1,4 +1,4 @@
-This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session.
+This guide and its code are tailored for .bdf recordings from CMU Psych's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a). To use 2013a on Psych-O, enter <code>mode load matlab-8.1</code> each time you open a session. EEGLAB will not work on Matlab 2014b+!
 
 == Installation instructions ==
 * Install latest EEGLAB in your user MATLAB directory
