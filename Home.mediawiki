@@ -11,7 +11,7 @@ Channel-space EEG epochs before (left) and after (right) artifactual IC subtract
 
 ===Important Information===
 
-<b>Use this pipeline at your own risk</b>! Absolutely no guarantees are made, and the author is not responsible for any unfavorable outcomes that may result.
+<u>Use this pipeline at your own risk</u>! Absolutely no guarantees are made, and the author is not responsible for any unfavorable outcomes that may result.
 
 This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
