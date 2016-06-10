@@ -55,9 +55,9 @@ In this pipeline, channel removal is highly recommended before ICA for several r
 : Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA. If 2 or more dimensions need to be reduced, I prefer PCA. You will have to play with the code (look at the AMICA functions) to perform PCA instead of channel removal. 
 
 == ICA procedure ==
-ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3.
+ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3. For faster preprocessing, ICA can be run just once.
 
-For faster preprocessing, ICA can be run once
+A detailed tutorial on ICA for EEG can be found in [http://sccn.ucsd.edu/wiki/Chapter_09:_Decomposing_Data_Using_ICA EEGLAB documentation].
 
 === ICA parameters ===
 : Both ICA runs have separate sets of parameters: AMICA (ICA algorithm), FASTER (statistical artifactual IC detection), MARA (classification-based artifactual IC detection). Included in the function are my preferred values for each ICA run, tailored for CMU Psy's BioSemi.
@@ -96,13 +96,36 @@ These artifacts reduce the number of neurogenic ICs despite not contributing muc
 :* Spectral power of ECG-associated frequencies (disabled; muscle noise is stereotyped)
 
 === Final AMICA run ===
-: AMICA is run a final time after epoch rejection. AMICA also has its own data rejection scheme, is used in the pipeline for further data cleaning. In the pipeline, data that did not fit AMICA's model (≥ 5 SDs) are removed at early iterations (every 3 iterations starting at iteration 4). These values can be changed in the wrapper. Similar methods were used in [http://www.sciencedirect.com/science/article/pii/S2213158214001429 Rissling et al. (2014)]. The resulting ICA weights matrices will be used for source localization & all further processing/analyses (Stage 3).
+: AMICA is run a final time after epoch rejection. AMICA also has its own data rejection scheme, is used in the pipeline for further data cleaning. In the pipeline, data that did not fit AMICA's model (≥ 5 SDs) are removed at early iterations (every 3 iterations starting at iteration 4). These values can be changed in the wrapper. Similar methods were used in [http://www.sciencedirect.com/science/article/pii/S2213158214001429 Rissling et al. (2014)]. The resulting ICA weights matrices will be saved to a separate .mat file and used for source localization & all further processing/analyses (Stage 3). 
 
-== Identify all artifactual ICs ==
-It's best to tag artifactual ICs prior to equivalent dipole fitting. Dipole fitting is computationally intensive and there's no point in localizing artifactual ICs. Change parameters to be more liberal or conservative depending on your needs. 
+== Identify artifactual ICs ==
+Hopefully there are less bad ICs in the final versus initial AMICA run. It's best to identify ICs prior to equivalent dipole fitting. Dipole fitting is computationally intensive and there's no point in localizing artifactual ICs. Change parameters to be more liberal or conservative depending on your needs. 
 
 === Classify ICs using MARA ===
 : MARA is a linear classifier that identifies artifactual ICs ([http://behavioralandbrainfunctions.biomedcentral.com/articles/10.1186/1744-9081-7-30 Winkler et al., 2011]). It extracts EEG features in the spectral, spatial, and temporal domains to use for classification. Binary classification or posterior probability can be used (changeable in wrapper).
 
 === Identify remaining ICs with FASTER ===
-: MARA was trained on EEG systems with fewer electrodes, so often some artifactual ICs are missed. FASTER uses z-score thresholds to identify bad ICs. Features used are: median gradient, spatial kurtosis, Hurst exponent, and EOG/ECG correlation. The included z-score thresholds are very conservative as MARA has already been performed.  
+: MARA was trained on EEG systems with fewer electrodes, so often some artifactual ICs are missed. FASTER uses z-score thresholds to identify bad ICs ([http://www.sciencedirect.com/science/article/pii/S0165027010003894 Nolan et al., 2010]). Features used are: median gradient, spatial kurtosis, Hurst exponent, and EOG/ECG correlation. The included z-score thresholds are very conservative as MARA has already been performed.  
+
+== Source localization with DIPFIT ==
+The sources of the remaining ICs can now be found using DIPFIT, which uses FieldTrip ([https://www.cs.tau.ac.il/~nin/Courses/Seminar14a/FieldTrip.pdf Oostenveld et al., 2011]). DIPFIT the scalp projections of ICs to fit their equivalent dipoles in source-space.
+
+Source localization can be fully- or semi-automated. Procedures that can be done manually are channel position co-registration and identification of dual-dipole ICs. 
+
+=== DIPFIT setup ===
+: The following should be performed prior to running DIPFIT. A detailed tutorial on DIPFIT can be [http://sccn.ucsd.edu/wiki/A08:_DIPFIT found here]. As always, parameters for DIPFIT can be found in the wrapper.
+
+==== Choose a head model ====
+: The pipeline uses a 4-shell spherical head model by default. This is less accurate but more stable (e.g. less sensitive to discrepancies in electrode location and individual head anatomy) than the more sophisticated head models available. Custom head models can be made from anatomical MRIs of subjects. The use of custom head models and accurate electrode location digitization can result in accuracy of up to ~12mm. EEG systems with more electrodes also results in greater localization accuracy ([http://link.springer.com/article/10.1007%2Fs10548-012-0274-6 Acar & Makeig, 2013]
+
+==== Co-register channel positioning ====
+: If you recorded (digitized) the location of subject electrode positions, you should co-register them with the standard electrode positions. This is explained in detail in the DIPFIT guide linked above.
+
+=== Run DIPFIT ===
+If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the DIPFIT will run fully-automated. If you've enabled manual identification of dual-dipoles (on by default, explained below), the DIPFIT model will not be saved to a separate .mat file. If manual identification is disabled, the DIPFIT model will be saved in a .mat file, ready to be imported in Stage 3. 
+
+=== Identification of dual-dipole ICs ===
+: <blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png [[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png]]]
+Scalp projections of ICs for a subject. Top row ICs appear to originate from dual-dipoles, and have been fitted with bilateral dipoles. Bottom row ICs appear to originate from single dipoles, and have been fitted for single dipoles. Colors indicate IC weights per channel, interpolated to cover the whole scalp. Dots represent dipole locations, and their lines represent dipole moment direction.</blockquote>
+
+: In a decomposition, some (usually 1 or 2) ICs produce scalp projections that resemble dual-dipoles (almost always bilateral). By default, DIPFIT only fits ICs for single dipoles. Dual-dipole ICs can be identified manually after the initial DIPFIT run (this is the default in the pipeline). To do this, find the .set EEGLAB file produced after DIPFIT. L
