@@ -12,19 +12,19 @@ Stage 2 is implemented in the function <code>procICAdipfit.m</code>, which is me
 
 === Initial Setup === 
 ==== Path & Directories ====
-The top of <code>procICAdipfit_wrapper.m</code> contains path and directory parameters. The wrapper takes subject # as an input, and assumes that your directory and filename structure is based on subject #. This can be changed in the code.
+: The top of <code>procICAdipfit_wrapper.m</code> contains path and directory parameters. The wrapper takes subject # as an input, and assumes that your directory and filename structure is based on subject #. This can be changed in the code.
 
-* Edit the path directory to match the location of your custom path file
-* Edit the folders to match your directory structure
-** Input the directory of your PREP file (<code>procPREP.m</code> should've made a PREP subdir in the subject dir)
-** Input the directory where the ICA & final datasets will be saved (separate subdirs will be made here)
+:* Edit the path directory to match the location of your custom path file
+:* Edit the folders to match your directory structure
+:** Input the directory of your PREP file (<code>procPREP.m</code> should've made a PREP subdir in the subject dir)
+:** Input the directory where the ICA & final datasets will be saved (separate subdirs will be made here)
 
 ==== Epoch & Channel parameters ====
-The channel parameters are optimized for CMU Psych's BioSemi. Epoch parmeters depend on your paradigm
+:The channel parameters are optimized for CMU Psych's BioSemi. Epoch parmeters depend on your paradigm
 
-* <code>p.epEvents</code> - events (trigger numbers) to make epochs around
-* <code>p.epMin</code> - epoch start (seconds before trigger)
-* <code>p.epMax</code> - epoch end (seconds after trigger)
+:* <code>p.epEvents</code> - events (trigger numbers) to make epochs around
+:* <code>p.epMin</code> - epoch start (seconds before trigger)
+:* <code>p.epMax</code> - epoch end (seconds after trigger)
 
 === Load PREP'd EEG data ===
 Load the output from <code>procPREP.m</code>. The processing done in PREP has been shown to improve ICA decomposition, especially it's scalp-average robust referencing procedure ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). The included functions require data that has been run through PREP. 
