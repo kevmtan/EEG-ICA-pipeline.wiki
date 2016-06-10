@@ -9,16 +9,14 @@ Use of this pipeline in a source-space ERP paradigm can be found in [http://tarr
 <blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/beforeAfter_1.png [[https://github.com/kevmtan/EEGpipeline/blob/master/Pics/beforeAfter_1.png]]]
 Epoched EEG data before (left) and after (right) artifactual IC subtraction in stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts from the data.</blockquote>
 
-===Important Information===
-
-Use this pipeline at your own risk! The author makes no claims or guarantees related to the content herein. The author is not liable for any unfavorable outcomes that may result. 
-
 This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
 This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
 
 ===Acknowledgements===
-
 This pipeline was developed with input from [https://www.researchgate.net/profile/Makoto_Miyakoshi Makoto Miyakoshi] and [http://sccn.ucsd.edu/~jason Jason Palmer] at UCSD, as well as the [http://sccn.ucsd.edu/pipermail/eeglablist EEGLAB mailing list].
 
 Many ideas here were derived from [http://sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline Makoto's pipeline] and [http://sccn.ucsd.edu/wiki/EEGLAB#The_EEGLAB_Tutorial_Outline EEGLAB documentation]. Check them out!
+
+===Legal Disclaimer===
+Use this pipeline at your own risk! The author makes no claims or guarantees related to the content herein. The author is not liable for any unfavorable outcomes that may result. 
