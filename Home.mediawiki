@@ -2,7 +2,7 @@
 
 The pipeline contains three stages: 1) PREP for early-stage preprocessing 2) ICA decomposition and source localization 3) late-stage preprocessing that readies data for further analyses (e.g. EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_02:_STUDY_Creation study structure]). The 2nd and 3rd stages are run separately so that data processing can be optimized for each purpose.
 
-Extensive algorithmic and theoretical description can be found on the pages listed to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only, and is not actively maintained.
+Extensive algorithmic and theoretical description can be found on the pages listed to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – not actively maintained!
 
 Experimental use of this pipeline for can be found in [http://tarrlabwiki.cnbc.cmu.edu/images/b/b1/KevinTan_SANS2016_ObjectValence.pdf Tan & Tarr (2016)]. 
 
