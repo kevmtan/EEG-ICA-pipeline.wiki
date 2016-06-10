@@ -38,9 +38,10 @@ Data should be high-pass filtered at 1–2Hz for optimal ICA decomposition ([htt
 === Epoch no baseline correction ===
 I prefer data to be epoched to the experimental trials for ICA. This way, ICA is only fed data from when the subjects were performing the experimental task, which is when the cognitive/neural processes of interest are most likely to occur. Furthermore, much "artifactual" activity (e.g. blinking, stretching, and mindwandering) occurs between trials, runs, and blocks. Compared to continuous data, ICA performed on epoched data may better discern the neural processes of interest (e.g. more neurogenic ICs), and will likely devote less ICs to artifactual activity.
 
-Do not perform baseline correction prior to ICA, as this can affect decomposition quality (http://www.sciencedirect.com/science/article/pii/S1053811908012895 Groppe et al., 2010).
+Do not perform baseline correction prior to ICA, as this can affect decomposition quality ([http://www.sciencedirect.com/science/article/pii/S1053811908012895 Groppe et al., 2010]).
 
 === Channel removal ===
+In this pipeline, channel removal is highly recommended before ICA for several reasons listed below.
 
 ==== Remove PREP-interpolated channels ====
 : They do not add to data rank, and can adversely affect ICA. These can be re-interpolated after ICA and artifactual IC subtraction
@@ -53,7 +54,25 @@ Do not perform baseline correction prior to ICA, as this can affect decompositio
 
 : Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA. If 2 or more dimensions need to be reduced, I prefer PCA. You will have to play with the code (look at the AMICA functions) to perform PCA instead of channel removal. 
 
-=== ICA Procedure ===
-ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual components (e.g. sudden impedance shifts, extreme muscle activity). After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3.
+=== ICA procedure ===
+ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3.
 
-==
+==== ICA parameters ====
+: Both ICA runs have separate sets of parameters: AMICA (ICA algorithm), FASTER (statistical artifactual IC detection), MARA (classification-based artifactual IC detection). Included in the function are my preferred values for each ICA run, tailored for CMU Psy's BioSemi.
+
+: AMICA parameters (in wrapper):
+:* kVal = number of (time) frames required per IC (explained in detail below)
+:* threads = number of CPU threads to use (Psych-O nodes have 72–128 threads)
+:* iter = number of iterations before completion
+:* rej = enable/disable rejection of data that doesn't fit AMICA model (further params described in wrapper)
+
+==== Find number of ICs supported by data length ====
+: Pure ICA produces the same number of ICs as data dimensions (channels). However, more dimensions require exponentially longer (temporally) data. CMU Psy's BioSemi requires a ~40min recording to support full-dimension ICA decomposition.
+
+: The number of ICs the data length supports can be calculated by: 
+:: <code> maxIC = floor(sqrt(size(EEG.data(:, :), 2) / kVal));</code>
+
+: The number of (time) frames required per IC is represented by the parameter kVal. This number increases exponentially as the number of channels/dimensions increases. For CMU Psy's BioSemi, I recommend 30, but more would be needed for, say, a 256ch system. 
+
+==== Initial AMICA run ====
+: The first AMICA run is to find sections of data that produce non-stereotyped "one-of-a-kind" artifactual ICs (e.g. sudden impedance shifts, extreme muscle activity). These artifacts reduce the number of neurogenic ICs despite not contributing much to overall artifact rejection. Data that results in stereotyped ICs (e.g. EOG, ECG) 
