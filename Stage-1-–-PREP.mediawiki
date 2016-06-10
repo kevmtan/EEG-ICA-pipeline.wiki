@@ -1,4 +1,4 @@
-PREP is an early-stage preprocessing scheme that 1) removes line (electrical) noise 2) identifies and interpolates bad channels 3) performs "robust referencing" of EEG data to the cleaned scalp channel average ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). PREP'd EEG data will act as the "base dataset" in this pipeline, and will be independently processed twice.
+PREP is an early-stage preprocessing scheme that 1) removes line (electrical) noise 2) identifies and interpolates bad channels 3) performs "robust referencing" of EEG data to the cleaned scalp channel average ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). PREP'd EEG data acts as the "base dataset", and will be drawn upon several times. 
 
 == Running PREP on raw Biosemi data ==
 
