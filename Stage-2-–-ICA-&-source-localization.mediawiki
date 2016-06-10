@@ -143,6 +143,8 @@ If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the D
 ::* Save the whole dataset: <code>File > Save current dataset as</code>
 
 :: Alternatively, dual-dipole ICs can be automatically identified using the fitTwoDipoles plugin ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016]). This is not yet implemented in the code; feel free to edit it to do so.
----
+----
 
 After completion, Stage 3 can be performed. 
+
+== Notes ==
