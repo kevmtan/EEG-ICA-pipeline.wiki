@@ -10,7 +10,7 @@ This function takes subject # as its input argument. It assumes that your direct
 
 Near the top of <code>procPREP.m</code> are parameters to be used in PREP. These parameters are explained in a file in the PREP plugin folder: [https://github.com/VisLab/EEG-Clean-Tools/blob/master/PrepPipeline/utilities/getPipelineDefaults.m PrepPipeline/utilities/getPipelineDefaults.m] 
 
-The parameter values written in the function are what I prefer for our BioSemi:
+The parameter values written in the function are what I prefer for CMU Psy's BioSemi:
 * The channel parameter values are optimized for our BioSemi; I don't recommend altering.
 * The bad channel parameters values are more flexible, and can be changed for your needs
 ** I found PREP's default bad channel detection parameters to be too aggressive for our BioSemi, as they often resulted in 20–30 "bad channels"/recording
