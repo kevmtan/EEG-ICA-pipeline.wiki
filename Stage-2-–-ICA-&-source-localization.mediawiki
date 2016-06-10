@@ -6,6 +6,8 @@ ICA is a blind source-separation technique that is widely used to decompose dist
 For ICA decomposition, the [http://sccn.ucsd.edu/~jason/amica_web.html AMICA] algorithm is used, which has been shown to result in the greater mutual information reduction and dipolarity than competing algorithms for EEG data ([http://sccn.ucsd.edu/~jason/amica_a.pdf Palmer et al., 2011]). For source localization, EEGLAB's DIPFIT plugin is used for equivalent dipole fitting of IC scalp projections ([https://www.cs.tau.ac.il/~nin/Courses/Seminar14a/FieldTrip.pdf Oostenveld et al., 2011]).
 
 = Algorithmic Description =
+Data preprocessing for optimized ICA decomposition differs from what is optimal for experimental analysis. This is why the ICA (stage 2) and final (stage 3) preprocessing stages are run separately. Implementation of this procedure 
+
 Stage 2 is implemented in the function <code>procICAdipfit.m</code>, which is meant to be called by its wrapper, <code>procICAdipfit_wrapper.m</code>. The wrapper contains all parameters used in the main function, and should be edited to match user preferences and directory structure.
 
 == Initial Setup == 
@@ -25,39 +27,35 @@ The channel parameters are optimized for CMU Psych's BioSemi. Epoch parmeters de
 * <code>p.epMin</code> - epoch start (seconds before trigger)
 * <code>p.epMax</code> - epoch end (seconds after trigger)
 
-== Processing ==
-
-Data preprocessing for optimized ICA decomposition differs from what is optimal for experimental analysis. This is why the ICA (stage 2) and final (stage 3) preprocessing stages are run separately. Implementation of this procedure 
-
-=== Load PREP'd EEG data ===
+== Load PREP'd EEG data ==
 Load the output from <code>procPREP.m</code>. The processing done in PREP has been shown to improve ICA decomposition, especially it's scalp-average robust referencing procedure ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). The included functions require data that has been run through PREP. 
 
-=== High-pass filter data at 1-2 Hz ===
+== High-pass filter data at 1-2 Hz ==
 Data should be high-pass filtered at 1–2Hz for optimal ICA decomposition ([https://www.researchgate.net/publication/281290619_On_the_influence_of_high-pass_filtering_on_ICA-based_artifact_reduction_in_EEG-ERP Winkler et al., 2015]). However, high-pass filtering over 0.1 Hz has been shown to induce distortions in ERP data ([http://journal.frontiersin.org/article/10.3389/fpsyg.2012.00131/full Rousselet et al., 2011]); one of the reasons why stage 2 and stage 3 are run separately. Data should be high-passed prior to epoching.
 
-=== Epoch no baseline correction ===
+== Epoch no baseline correction ==
 I prefer data to be epoched to the experimental trials for ICA. This way, ICA is only fed data from when the subjects were performing the experimental task, which is when the cognitive/neural processes of interest are most likely to occur. Furthermore, much "artifactual" activity (e.g. blinking, stretching, and mindwandering) occurs between trials, runs, and blocks. Compared to continuous data, ICA performed on epoched data may better discern the neural processes of interest (e.g. more neurogenic ICs), and will likely devote less ICs to artifactual activity.
 
 Do not perform baseline correction prior to ICA, as this can affect decomposition quality ([http://www.sciencedirect.com/science/article/pii/S1053811908012895 Groppe et al., 2010]).
 
-=== Channel removal ===
+== Channel removal ==
 In this pipeline, channel removal is highly recommended before ICA for several reasons listed below.
 
-==== Remove PREP-interpolated channels ====
+=== Remove PREP-interpolated channels ===
 : They do not add to data rank, and can adversely affect ICA. These can be re-interpolated after ICA and artifactual IC subtraction
 
-==== Remove mastoids (if recorded) ====
+=== Remove mastoids (if recorded) ===
 : They don't add much to the dataset since they're not used as a reference, nor have standardized electrode locations. The more channels there are, the more data is needed for ICA. However, if mastoid locations are recorded, they can improve source localization – don't remove if so.
 
-==== Remove one scalp channel to compensate for average reference rank deficiency ====
+=== Remove one scalp channel to compensate for average reference rank deficiency ===
 : The "robust referencing" (scalp-average) used in PREP reduces data rank by one; ICA requires the number of channels and data rank to correspond. To do this, Cz is removed by default. The data recorded by Cz is least "irreplacable" as it is surrounded by other electrodes at all sides, which also makes it easily interpolated. If Cz has been interpolated, the function will remove a channel adjacent to Cz. The '''removed channel is interpolated after ICA & IC subtraction'''.
 
 : Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA. If 2 or more dimensions need to be reduced, I prefer PCA. You will have to play with the code (look at the AMICA functions) to perform PCA instead of channel removal. 
 
-=== ICA procedure ===
+== ICA procedure ==
 ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3.
 
-==== ICA parameters ====
+=== ICA parameters ===
 : Both ICA runs have separate sets of parameters: AMICA (ICA algorithm), FASTER (statistical artifactual IC detection), MARA (classification-based artifactual IC detection). Included in the function are my preferred values for each ICA run, tailored for CMU Psy's BioSemi.
 
 : AMICA parameters (in wrapper):
@@ -66,7 +64,7 @@ ICA is performed twice for the best possible decomposition. The first ICA run is
 :* iter = number of iterations before completion
 :* rej = enable/disable rejection of data that doesn't fit AMICA model (further params described in wrapper)
 
-==== Find number of ICs supported by data length ====
+=== Find number of ICs supported by data length ===
 : Pure ICA produces the same number of ICs as data dimensions (channels). However, more dimensions require exponentially longer (temporally) data. CMU Psy's BioSemi requires a ~40min recording to support full-dimension ICA decomposition.
 
 : The number of ICs the data length supports can be calculated by: 
@@ -74,5 +72,5 @@ ICA is performed twice for the best possible decomposition. The first ICA run is
 
 : The number of (time) frames required per IC is represented by the parameter kVal. This number increases exponentially as the number of channels/dimensions increases. For CMU Psy's BioSemi, I recommend 30, but more would be needed for, say, a 256ch system. 
 
-==== Initial AMICA run ====
+=== Initial AMICA run ===
 : The first AMICA run is to find sections of data that produce non-stereotyped "one-of-a-kind" artifactual ICs (e.g. sudden impedance shifts, extreme muscle activity). These artifacts reduce the number of neurogenic ICs despite not contributing much to overall artifact rejection. Data that results in stereotyped ICs (e.g. EOG, ECG) 
