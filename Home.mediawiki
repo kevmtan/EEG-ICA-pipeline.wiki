@@ -11,7 +11,7 @@ Epoched EEG data before (left) and after (right) artifactual IC subtraction in s
 
 ===Important Information===
 
-Use this pipeline at your own risk! Absolutely no guarantees are made, and the author is not responsible for any unfavorable outcomes that may result.
+Use this pipeline at your own risk! The author is not liable for any unfavorable outcomes that may result from the content herein. The author makes no claims or guarantees pertaining to this content.
 
 This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
