@@ -40,11 +40,10 @@ Do not perform baseline correction prior to ICA, as this can affect decompositio
 
 == Channel removal ==
 === Remove PREP-interpolated channels ===
-They do not add to data rank, and can adversely affect ICA. These can be re-interpolated after ICA and artifactual IC subtraction
+: They do not add to data rank, and can adversely affect ICA. These can be re-interpolated after ICA and artifactual IC subtraction
 === Remove mastoids (if recorded) ===
-They don't add much to the dataset since they're not used as a reference,nor have standardized electrode locations. The more channels there are, the more data is needed for ICA
-** Mastoids will improve source localization only if their locations are recorded. Don't remove if so
-* Temporarily remove one scalp channel to compensate for average reference rank deficiency
-** Cz is used by default. The data recorded by Cz is least "irreplacable" as it is surrounded by other electrodes at all sides, which also makes it easily interpolated after ICA & IC subtraction.
-** The "robust referencing" (scalp-average) used in PREP reduces data rank by one; ICA requires the number of channels and data rank to correspond
-** Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA (PCA is preferred when reducing dimensionality by more than 1)
+: They don't add much to the dataset since they're not used as a reference, nor have standardized electrode locations. The more channels there are, the more data is needed for ICA. However, if mastoid locations are recorded, they can improve source localization – don't remove if so. 
+=== Temporarily remove one scalp channel to compensate for average reference rank deficiency ===
+: The "robust referencing" (scalp-average) used in PREP reduces data rank by one; ICA requires the number of channels and data rank to correspond. To do this, Cz is removed by default. The data recorded by Cz is least "irreplacable" as it is surrounded by other electrodes at all sides, which also makes it easily interpolated after ICA & IC subtraction.
+
+: Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA (PCA is preferred when reducing dimensionality by more than 1)
