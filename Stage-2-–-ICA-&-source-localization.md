@@ -1,4 +1,4 @@
-This pipeline uses Independent Components Analysis (ICA) for artifact rejection and source localization.
+This pipeline uses [Independent Components Analysis](https://en.wikipedia.org/wiki/Independent_component_analysis) (ICA) for artifact rejection and source localization.
 
 ## Theoretical Background
 
