@@ -24,21 +24,17 @@ Stage 2 is implemented in the function <code>procICAdipfit.m</code>, which is me
 :* <code>p.epEvents</code> - events (trigger numbers) to make epochs around
 :* <code>p.epMin</code> - epoch start (seconds before trigger)
 :* <code>p.epMax</code> - epoch end (seconds after trigger)
-----
 
 == Load PREP'd EEG data ==
 Load the output from <code>procPREP.m</code>. The processing done in PREP has been shown to improve ICA decomposition, especially it's scalp-average robust referencing procedure ([http://journal.frontiersin.org/article/10.3389/fninf.2015.00016/full Bigdely-Shamlo et al., 2015]). The included functions require data that has been run through PREP. 
-----
 
 == High-pass filter data at 1–2 Hz ==
 Data should be high-pass filtered at 1–2Hz for optimal ICA decomposition, as ICA is very sensitive to the non-linearity and non-stationarity present at infraslow frequencies ([https://www.researchgate.net/publication/281290619_On_the_influence_of_high-pass_filtering_on_ICA-based_artifact_reduction_in_EEG-ERP Winkler et al., 2015]). However, high-pass filtering over 0.1 Hz has been shown to induce distortions in ERP data ([http://journal.frontiersin.org/article/10.3389/fpsyg.2012.00131/full Rousselet et al., 2011]); one of the reasons why stage 2 and stage 3 are run separately. Data should be high-passed prior to epoching.
-----
 
 == Epoch no baseline correction ==
 I prefer data to be epoched to the experimental trials for ICA. This way, ICA is only fed data from when the subjects were performing the experimental task, which is when the cognitive/neural processes of interest are most likely to occur. Furthermore, much "artifactual" activity (e.g. blinking, stretching, and mindwandering) occurs between trials, runs, and blocks. Compared to continuous data, ICA performed on epoched data may better discern the neural processes of interest (e.g. more neurogenic ICs), and will likely devote less ICs to artifactual activity.
 
 Do not perform baseline correction prior to ICA, as this can adversely impact decomposition quality ([http://www.sciencedirect.com/science/article/pii/S1053811908012895 Groppe et al., 2010]).
-----
 
 == Channel removal ==
 In this pipeline, channel removal is highly recommended before ICA for several reasons listed below.
@@ -55,7 +51,6 @@ In this pipeline, channel removal is highly recommended before ICA for several r
 : Rank is reduced by removing a scalp channel. Cz is removed by default. The data recorded by Cz is least "irreplacable" as it is surrounded by other electrodes at all sides, which also makes it easily interpolated. If Cz has been interpolated, the function will remove a channel adjacent to Cz. The '''removed channel is interpolated after ICA & IC subtraction'''.
 
 : Alternatively, PCA can be used to reduce data dimensionality to match rank. However, PCA reduces ICA decomposition quality by increasing non-linearity in the data. If only 1 dimension needs to be reduced, I prefer removing a channel over PCA. If 2 or more dimensions need to be reduced, I prefer PCA. You will have to play with the code (look at the AMICA functions) to perform PCA instead of channel removal. 
-----
 
 == ICA procedure ==
 ICA is performed twice for the best possible decomposition. The first ICA run is to identify sections of data that result in non-stereotyped artifactual ICs. After these sections are removed, a ICA is run a second time, producing the final ICA weight matrices to be used for equivalent dipole fitting and Stage 3. For faster preprocessing, ICA can be run just once.
@@ -100,7 +95,6 @@ These artifacts reduce the number of neurogenic ICs despite not contributing muc
 
 === Final AMICA run ===
 : AMICA is run a final time after epoch rejection. AMICA also has its own data rejection scheme, is used in the pipeline for further data cleaning. In the pipeline, data that did not fit AMICA's model (≥ 5 SDs) are removed at early iterations (every 3 iterations starting at iteration 4). These values can be changed in the wrapper. Similar methods were used in [http://www.sciencedirect.com/science/article/pii/S2213158214001429 Rissling et al. (2014)]. The resulting ICA weights matrices will be saved to a separate .mat file and used for source localization & all further processing/analyses (Stage 3). 
-----
 
 == Reject artifactual ICs ==
 Hopefully there are less bad ICs in the final versus initial AMICA run. It's best to identify ICs prior to equivalent dipole fitting. Dipole fitting is computationally intensive and there's no point in localizing artifactual ICs. Change parameters to be more liberal or conservative depending on your needs. 
@@ -110,7 +104,6 @@ Hopefully there are less bad ICs in the final versus initial AMICA run. It's bes
 
 === Identify remaining ICs with FASTER ===
 : MARA was trained on EEG systems with fewer electrodes, so often some artifactual ICs are missed. FASTER uses z-score thresholds to identify bad ICs ([http://www.sciencedirect.com/science/article/pii/S0165027010003894 Nolan et al., 2010]). Features used are: median gradient, spatial kurtosis, Hurst exponent, and EOG/ECG correlation. The included z-score thresholds are very conservative as MARA has already been performed.  
-----
 
 == Source localization with DIPFIT ==
 The sources of the remaining ICs can now be found using DIPFIT, which uses FieldTrip ([https://www.cs.tau.ac.il/~nin/Courses/Seminar14a/FieldTrip.pdf Oostenveld et al., 2011]). DIPFIT the scalp projections of ICs to fit their equivalent dipoles in source-space.
@@ -142,7 +135,6 @@ If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the D
 ::* Save the whole dataset: <code>File > Save current dataset as</code>
 
 :: Alternatively, dual-dipole ICs can be automatically identified using the fitTwoDipoles plugin ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016]). This is not yet implemented in the code; feel free to edit it to do so.
-----
 
 After completion, Stage 3 can be performed. 
 
