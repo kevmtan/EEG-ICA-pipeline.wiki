@@ -6,3 +6,6 @@ ICA is a blind source-separation technique that is widely used to decompose dist
 For ICA decomposition, the [AMICA](http://sccn.ucsd.edu/~jason/amica_web.html) algorithm is used, which has been shown to result in the greater mutual information reduction and dipolarity than competing algorithms for EEG data ([Palmer et al., 2011](http://sccn.ucsd.edu/~jason/amica_a.pdf)). For source localization, EEGLAB's DIPFIT plugin is used for equivalent dipole fitting of IC scalp projections ([Oostenveld et al., 2011](https://www.cs.tau.ac.il/~nin/Courses/Seminar14a/FieldTrip.pdf))
 
 ## Procedure
+
+### Path & Directories
+The top of `procICAdipfit_wrapper.m` contains path and directory parameters. Edit the path directory to 
