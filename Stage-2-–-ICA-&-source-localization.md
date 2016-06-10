@@ -8,4 +8,9 @@ For ICA decomposition, the [AMICA](http://sccn.ucsd.edu/~jason/amica_web.html) a
 ## Procedure
 
 ### Path & Directories
-The top of `procICAdipfit_wrapper.m` contains path and directory parameters. Edit the path directory to 
+The top of `procICAdipfit_wrapper.m` contains path and directory parameters. The wrapper takes subject # as an input, and assumes that your directory and filename structure is based on subject #. This can be changed in the code.
+
+* Edit the path directory to match the location of your custom path file
+* Edit the folders to match your directory structure
+    * Input the directory of your PREP file (`procPREP.m` should've made a PREP subdir in the subject dir)
+    * Input the directory where the ICA & final datasets will be saved (separate subdirs will be made here)
