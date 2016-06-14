@@ -4,7 +4,7 @@ Neurogenic independent components (ICs) have been shown to arise from synchronou
 
 The source anatomy of neurogenic EEG ICs can be accurately modeled using one or two (bilateral) equivalent dipoles. Moreover, equivalent dipole fitting of IC scalp projections results in much lower residual variance compared to fitting of non-decomposed data (e.g. scalp topography of ERP components or condition contrasts), suggesting greater localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]).
 
-Accurate source location may require EEG systems with at least 128 sensors, as the spatial Nyquist frequency of the EEG signal is thought to be 128 points ([http://link.springer.com/article/10.3758%2FBF03209412 Srinivasan et al., 1998). Increasing sensor count generally increases localization accuracy.
+Accurate source location may require EEG systems with at least 128 sensors, as the spatial Nyquist frequency of the EEG signal is thought to be 128 points ([http://link.springer.com/article/10.3758%2FBF03209412 Srinivasan et al., 1998]). Increasing sensor count generally increases localization accuracy.
 
 In my experience with CMU Psy's BioSemi and this pipeline, high-quality neurogenic ICs produce dipole models with residual variance ≤ 10%, sometimes ≤ 1%.
 
