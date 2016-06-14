@@ -70,7 +70,7 @@ Activity for the remaining ICs are used for epoch rejection. Epoch rejection use
 == Import DIPFIT model into EEG structure ==
 The DIPFIT .mat file contains dipole models of ICs that remained after artifactual IC subtraction in Stage 2. If no additional IC subtraction was done in Stage 3, the IC indices in EEGLAB (e.g. first dimension of EEG.icaact) and the dipfit struct should match. If additional IC subtraction was done in Stage 3 (e.g. remove high-RV ICs), the indexes of the removed ICs should be removed from the dipfit struct - this is done automatically in the code.
 
-== Separate epochs per condition ==
+== Separate epochs by condition ==
 If you want to do experimental analyses using EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure], epochs corresponding to each experimental condition must be saved as separate .set files. 
 
 Fields in the EEG.epochs struct can be used for separating epochs by condition. During epoching, a EEG.epoch(i).event field is generated, which contains the event type (e.g. Biosemi trigger) that that epoch was time-locked to. Additional trial data can be imported as fields in EEG.epoch (detailed above) for more flexible means of epoch separation and subsequent analyses. 
