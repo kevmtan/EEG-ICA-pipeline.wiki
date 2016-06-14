@@ -136,6 +136,4 @@ After completion, Stage 3 can be performed.
 
 == Notes ==
 
-For faster results, ICA be performed just once using the parameters tailored for the final ICA run. 
-
-On the latest versions of EEGLAB, if you import the DIPFIT models before additional artifactual IC subtration (e.g. for high-RV ICs), doing additional IC subtraction may automatically remove the DIPFIT models associated with the removed ICs. Haven't tested this out though. 
+For faster results, ICA be performed just once using the parameters tailored for the final ICA run.
