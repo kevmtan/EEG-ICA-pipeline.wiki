@@ -77,3 +77,5 @@ Fields in the EEG.epochs struct can be used for separating epochs by condition. 
 
 Separating epochs per condition is not implemented in the supplied code as this is highly dependent on the needs of the researcher. However, example code for a specific experiment is included at the end of procFinal.m. 
 
+==Notes==
+On the latest versions of EEGLAB, if you import the DIPFIT models before additional artifactual IC subtration (e.g. for high-RV ICs), doing additional IC subtraction may automatically remove the DIPFIT models associated with the removed ICs. Haven't tested this out though. 
