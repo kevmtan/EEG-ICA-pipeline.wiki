@@ -8,6 +8,6 @@
 
 * #### [Stage 2](https://github.com/kevmtan/EEGpipeline/wiki/Stage-2-%E2%80%93-ICA-&-source-localization): ICA & DIPFIT
 
-* #### [Stage 3](https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing): Final processing
+* #### [Stage 3](https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing): Final steps
 
 * #### [Analytic Strategies](https://github.com/kevmtan/EEGpipeline/wiki/Analytic-Strategies)
