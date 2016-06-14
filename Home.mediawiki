@@ -13,7 +13,7 @@ The pipeline contains three stages:
 * [https://github.com/kevmtan/EEGpipeline/wiki/Stage-2-%E2%80%93-ICA-&-source-localization Stage 2] – ICA decomposition and source localization 
 * [https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing Stage 3] – Late-stage preprocessing that readies data for further analyses.
 
-The 2nd and 3rd stages are run separately so that data processing can be optimized for each purpose. Data can be split into conditions for EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_02:_STUDY_Creation study structure] at the end of Stage 3.
+The 2nd and 3rd stages are run separately so that data processing can be optimized for each purpose. Data can be split into conditions for EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure] at the end of Stage 3.
 
 This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
