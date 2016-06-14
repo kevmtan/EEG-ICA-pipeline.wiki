@@ -1,6 +1,6 @@
 # Contents
 
-* #### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
+* ###### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
 
 * #### [Installation & Setup](https://github.com/kevmtan/EEGpipeline/wiki/Installation-&-Setup)
 
