@@ -6,6 +6,6 @@
 
 * **[Stage 2 – ICA & localization](https://github.com/kevmtan/EEGpipeline/wiki/Stage-2-%E2%80%93-ICA-&-source-localization)**
 
-* **[Stage 3 – Final preprocessing](https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing)**
+* **[Stage 3 – final preprocessing](https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing)**
 
 * **[Analytic Strategies](https://github.com/kevmtan/EEGpipeline/wiki/Analytic-Strategies)**
