@@ -1,4 +1,4 @@
-## **Pages**
+## Contents
 
 * #### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
 
