@@ -25,7 +25,7 @@ Stage 3 is implemented in <code>procFinal.m</code>, which is called by a wrapper
 == Remove channels removed in Stage 2 ==
 During Stage 2, AMICA was run on data with some channels removed. The resulting ICA weight matrices correspond to the channel order in Stage 2. To import the final AMICA matrices and DIPFIT models during Stage 3, channel order must (initially) correspond to that of Stage 2
 
-== High-pass filter 0.1Hz≤ ==
+== High-pass filter at 0.1Hz or less ==
 High-pass filter data at 0.1Hz or less to avoid filtering artifacts in experimental analyses ([http://journal.frontiersin.org/article/10.3389/fpsyg.2012.00131/full Rousselet et al., 2012]). This is different from Stage 2, which filtered to optimize ICA decomposition. 
 
 == Epoch without baseline correction ==
