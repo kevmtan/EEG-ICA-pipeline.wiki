@@ -30,6 +30,4 @@ This pipeline was developed with input from [https://www.researchgate.net/profil
 Many ideas here were derived from [http://sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline Makoto's pipeline] and [http://sccn.ucsd.edu/wiki/EEGLAB#The_EEGLAB_Tutorial_Outline EEGLAB documentation]. Check them out!
 
 ===Legal Disclaimer===
-Use this pipeline at your own risk! The author makes no claims or guarantees related to the content herein. The author is not liable for any unfavorable outcomes that may result. 
-
-Content herein should not be used for medical purposes.
+Use this pipeline at your own risk! The author makes no claims or guarantees related to the content herein. The author is not liable for any unfavorable outcomes that may result.
