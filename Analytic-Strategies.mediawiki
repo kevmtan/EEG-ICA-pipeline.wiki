@@ -4,10 +4,10 @@ Here are various analytic strategies that can be used on the data produced by th
 [http://sccn.ucsd.edu/wiki/Chapter_06:_Data_Averaging Event-related potential] (ERP). ERPs are stereotyped changes in EEG amplitude associated with a stimulus.
 
 === Mass Univariate ERP toolbox ===
-[http://openwetware.org/wiki/Mass_Univariate_ERP_Toolbox Toolbox] for mass univariate analysis of whole-scalp (channel-space) ERPs.
+:: [http://openwetware.org/wiki/Mass_Univariate_ERP_Toolbox Toolbox] for mass univariate analysis of whole-scalp (channel-space) ERPs.
 
 === Adaptive-factor adjustment (AFA) ===
-[https://erpinr.org/ AFA] performs frame-by-frame ERP analysis in a linear model framework. Can be used in complex multifactorial designs. Can be performed in channel-, IC-, or source-space ([http://projecteuclid.org/euclid.aoas/1458909914 Sheu et al., 2016]). 
+:: [https://erpinr.org/ AFA] performs frame-by-frame ERP analysis in a linear model framework. Can be used in complex multifactorial designs. Can be performed in channel-, IC-, or source-space ([http://projecteuclid.org/euclid.aoas/1458909914 Sheu et al., 2016]). 
 
 == Spectral measures ==
 Two common [http://sccn.ucsd.edu/wiki/Chapter_11:_Time/Frequency_decomposition spectral (time/frequency) measures] are event-related spectral pertubation (ERSP) and inter-trial coherence (ITC) ([http://sccn.ucsd.edu/~scott/ersp93.html Makeig, 1993]). ERSPs are stereotyped changes in EEG spectral power associated with a stimulus. ITC measures inter-trial phase coherence of EEG oscillations across a range of frequencies.
