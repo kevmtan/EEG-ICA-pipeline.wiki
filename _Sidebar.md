@@ -2,7 +2,7 @@
 
 * #### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
 
-* #### [Theoretical Background](https://github.com/kevmtan/EEGpipeline/wiki/Background)
+* #### [Background](https://github.com/kevmtan/EEGpipeline/wiki/Background)
 
 * #### [Installation & Setup](https://github.com/kevmtan/EEGpipeline/wiki/Installation-&-Setup)
 
