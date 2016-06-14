@@ -1,4 +1,4 @@
-Here are various analytic strategies that can be used on the data produced by this pipeline. Expermental analyses for the following measures can be performed in EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure], which requires splitting subject data into conditions, saved to separate files (detailed in Stage 3 wiki). 
+Here are various analytic strategies that can be used on the data produced by this pipeline. Experimental analyses for the following can be performed in EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure], which requires splitting subject data into conditions, saved to separate files (detailed in Stage 3 wiki). 
 
 == Event-related potentials ==
 [http://sccn.ucsd.edu/wiki/Chapter_06:_Data_Averaging Event-related potentials] (ERPs).
