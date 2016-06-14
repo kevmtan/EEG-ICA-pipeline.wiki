@@ -21,7 +21,7 @@ This guide and its code are tailored for .bdf recordings from Carnegie Mellon Un
 This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
 
 ===Acknowledgements===
-This pipeline was developed with input from [https://www.researchgate.net/profile/Makoto_Miyakoshi Makoto Miyakoshi] and [http://sccn.ucsd.edu/~jason Jason Palmer] at UCSD, as well as the [http://sccn.ucsd.edu/pipermail/eeglablist EEGLAB mailing list].
+This pipeline was developed with input from [http://tarrlabwiki.cnbc.cmu.edu/index.php/YingYang Ying Yang] and [http://tarrlabwiki.cnbc.cmu.edu/index.php/Tarr Michael Tarr] at [http://tarrlab.org Carnegie Mellon], [https://www.researchgate.net/profile/Makoto_Miyakoshi Makoto Miyakoshi] and [http://sccn.ucsd.edu/~jason Jason Palmer] at UCSD, and various members of the [http://sccn.ucsd.edu/pipermail/eeglablist EEGLAB mailing list].
 
 Many ideas here were derived from [http://sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline Makoto's pipeline] and [http://sccn.ucsd.edu/wiki/EEGLAB#The_EEGLAB_Tutorial_Outline EEGLAB documentation]. Check them out!
 
