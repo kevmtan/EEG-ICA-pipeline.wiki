@@ -1,4 +1,4 @@
-## Kevin's EEGLAB Pipeline
+# Contents
 
 * #### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
 
