@@ -116,13 +116,13 @@ Source localization can be fully- or semi-automated. Procedures that can be done
 :: If you recorded (digitized) the location of subject electrode positions, you should co-register them with the standard electrode positions. This is explained in detail in the DIPFIT guide linked above.
 
 === Run DIPFIT ===
-If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the DIPFIT will run fully-automated. If you've enabled manual identification of dual-dipoles (on by default, explained below), the DIPFIT model will not be saved to a separate .mat file. If manual identification is disabled, the DIPFIT model will be saved in a .mat file, ready to be imported in Stage 3. 
+: If you've set up DIPFIT correctly in the wrapper prior to running Stage 2, the DIPFIT will run fully-automated. If you've enabled manual identification of dual-dipoles (on by default, explained below), the DIPFIT model will not be saved to a separate .mat file. If manual identification is disabled, the DIPFIT model will be saved in a .mat file, ready to be imported in Stage 3. 
 
 ==== Identify dual-dipole ICs ====
 ::<blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png [[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/dipoleTypes.png]]]<br> Scalp projections of neurogenic ICs. Top row ICs appear to originate from dual-dipoles, while bottom row ICs appear to originate from single dipoles. Colors indicate IC weights. Dots represent fitted dipole locations, and their lines represent dipole moment direction. Note the low residual variance (%), suggesting high localization accuracy</blockquote>
 
 :: In a decomposition, some ICs produce scalp projections that resemble dual-dipoles (almost always bilateral). By default, DIPFIT only fits ICs for single dipoles. Dual-dipole ICs can be identified manually after the initial DIPFIT run (this is the default in the pipeline): 
-::* open the dataset produced after DIPFIT <code>*_DIPFIT.set</code>. 
+::* Open the dataset produced after DIPFIT <code>*_DIPFIT.set</code>. 
 ::* Plot the IC scalp projections: <code>Plot >  Component maps > In 2-D</code>.
 ::* Identify ICs with scalp maps that appear to originate from dual-dipoles
 ::* Manually re-fit these ICs using two dipoles: <code>Tools > Locate dipoles using DIPFIT > Fine fit (iterative)</code>
