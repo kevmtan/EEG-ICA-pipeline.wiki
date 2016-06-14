@@ -1,7 +1,7 @@
 __NOTOC__
 '''Kevin Tan's EEGLAB pipeline''' performs [https://en.wikipedia.org/wiki/Independent_component_analysis ICA]-based EEG preprocessing and source localization. The pipeline is designed for ERP analyses, but can be modified for any epoch-based analyses, such as ERSP and single-trial classification. Preprocessing is fully-automated, while source localization can be fully- or semi-automated.
 
-Extensive algorithmic description can be found on the pages to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – not actively maintained!
+Extensive algorithmic and theoretical description can be found on the pages to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – not actively maintained!
 
 <blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/beforeAfter_1.png [[https://github.com/kevmtan/EEGpipeline/blob/master/Pics/beforeAfter_1.png]]]
 Epoched EEG data before (left) and after (right) artifactual IC subtraction in Stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts from the data.</blockquote>
