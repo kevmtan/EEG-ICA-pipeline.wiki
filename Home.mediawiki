@@ -7,22 +7,18 @@ Extensive algorithmic description can be found on the pages to the right. Code c
 Epoched EEG data before (left) and after (right) artifactual IC subtraction in Stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts from the data.</blockquote>
 
 The pipeline contains three stages:
-*[https://github.com/kevmtan/EEGpipeline/wiki/Stage-1-%E2%80%93-PREP Stage 1] – PREP for early-stage preprocessing
-*[https://github.com/kevmtan/EEGpipeline/wiki/Stage-2-%E2%80%93-ICA-&-source-localization Stage 2] – ICA decomposition and source localization 
-*[https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing Stage 3] – Late-stage preprocessing that readies data for further analyses
+* [https://github.com/kevmtan/EEGpipeline/wiki/Stage-1-%E2%80%93-PREP Stage 1] – PREP for early-stage preprocessing
+* [https://github.com/kevmtan/EEGpipeline/wiki/Stage-2-%E2%80%93-ICA-&-source-localization Stage 2] – ICA decomposition and source localization 
+* [https://github.com/kevmtan/EEGpipeline/wiki/Stage-3-%E2%80%93-Final-preprocessing Stage 3] – Final preprocessing that readies data for further analyses
 
 The 2nd and 3rd stages are run separately so that data processing can be optimized for each purpose. Data can be split into conditions for EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure] at the end of Stage 3.
-
-<br>This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
-
-This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
-
+<br><br>
 Use of this pipeline in a source-space ERP paradigm can be found in [http://tarrlabwiki.cnbc.cmu.edu/images/b/b1/KevinTan_SANS2016_ObjectValence.pdf Tan & Tarr (2016)]. 
 
-=== Theoretical Background ===
-ICA is a [https://en.wikipedia.org/wiki/Blind_signal_separation blind signal separation] technique that is widely used to decompose distinct neurogenic and artifactual sources of EEG activity (Delorme et al., [http://www.sciencedirect.com/science/article/pii/S1053811906011098 2007], [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 2012]). 
+=== Important Information ===
+This guide and its code are tailored for .bdf recordings from Carnegie Mellon University Psychology's BioSemi. It has been tested on CNBC's [http://twiki.cnbc.cmu.edu/bin/view/CnbcUsers/WebHome Psych-O] cluster, using Matlab 2013a (should work up to Matlab 2014a).
 
-Independent components (ICs) have been shown to arise from synchronous activity in distinct cortical patches, despite being blind to electrode locations and source conduction patterns ([http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=5204182&tag=1 Hild & Nagarajan, 2009]; [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). As such, neurogenic IC sources are accurately modeled using one (lateralized) or two (bilateralized) equivalent dipoles. Moreover, equivalent dipole fitting of ICs results in much lower residual variance compared to fitting of non-decomposed data (e.g. ERP components or condition contrasts), suggesting greater localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]). In my experience, high-quality neurogenic ICs produce dipole models with residual variance ≤ 10%, sometimes ≤ 1%.
+This pipeline is very computationally intensive, and requires the use of an HPC cluster. Using 36 threads, a 1hr EEG recording (136ch @ 512Hz) takes 12hr+ to complete. For faster preprocessing, there are [http://erpinfo.org/erplab/erplab-documentation less intensive pipelines] available.
 
 ===Acknowledgements===
 This pipeline was developed with input from [https://www.researchgate.net/profile/Makoto_Miyakoshi Makoto Miyakoshi] and [http://sccn.ucsd.edu/~jason Jason Palmer] at UCSD, as well as the [http://sccn.ucsd.edu/pipermail/eeglablist EEGLAB mailing list].
