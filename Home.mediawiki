@@ -3,7 +3,7 @@ __NOTOC__
 
 Extensive algorithmic description can be found on the pages to the right. Code can be '''[https://github.com/kevmtan/EEGpipeline downloaded here]''' for illustrative purposes only – not actively maintained!
 
-== Overview == 
+==== Overview ====
 <blockquote>[https://raw.githubusercontent.com/kevmtan/EEGpipeline/master/Pics/beforeAfter_1.png [[https://github.com/kevmtan/EEGpipeline/blob/master/Pics/beforeAfter_1.png]]]
 Epoched EEG data before (left) and after (right) artifactual IC subtraction in stage 3 of the pipeline. IC subtraction has cleaned EOG, muscle, and other artifacts from the data.</blockquote>
 
@@ -22,17 +22,17 @@ This pipeline is very computationally intensive, and requires the use of an HPC 
 
 Use of this pipeline in a source-space ERP paradigm can be found in [http://tarrlabwiki.cnbc.cmu.edu/images/b/b1/KevinTan_SANS2016_ObjectValence.pdf Tan & Tarr (2016)]. 
 
-== Theoretical Background ==
+==== Theoretical Background ====
 ICA is a [https://en.wikipedia.org/wiki/Blind_signal_separation blind signal separation] technique that is widely used to decompose distinct neurogenic and artifactual sources of EEG activity (Delorme et al., [http://www.sciencedirect.com/science/article/pii/S1053811906011098 2007], [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 2012]). 
 
 Independent components (ICs) have been shown to arise from synchronous activity in distinct cortical patches, despite being blind to electrode locations and source conduction patterns ([http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=5204182&tag=1 Hild & Nagarajan, 2009]; [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). As such, neurogenic IC sources are accurately modeled using one (lateralized) or two (bilateralized) equivalent dipoles. Moreover, equivalent dipole fitting of ICs results in much lower residual variance compared to fitting of non-decomposed data (e.g. ERP components or condition contrasts), suggesting greater localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]). In my experience, high-quality neurogenic ICs produce dipole models with residual variance ≤ 10%, sometimes ≤ 1%.
 
-==Acknowledgements==
+====Acknowledgements====
 This pipeline was developed with input from [https://www.researchgate.net/profile/Makoto_Miyakoshi Makoto Miyakoshi] and [http://sccn.ucsd.edu/~jason Jason Palmer] at UCSD, as well as the [http://sccn.ucsd.edu/pipermail/eeglablist EEGLAB mailing list].
 
 Many ideas here were derived from [http://sccn.ucsd.edu/wiki/Makoto's_preprocessing_pipeline Makoto's pipeline] and [http://sccn.ucsd.edu/wiki/EEGLAB#The_EEGLAB_Tutorial_Outline EEGLAB documentation]. Check them out!
 
-==Legal Disclaimer==
+====Legal Disclaimer====
 Use this pipeline at your own risk! The author makes no claims or guarantees related to the content herein. The author is not liable for any unfavorable outcomes that may result. 
 
 Content herein should not be used for medical purposes.
