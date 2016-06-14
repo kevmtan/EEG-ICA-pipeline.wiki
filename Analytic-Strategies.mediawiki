@@ -1,0 +1,24 @@
+Here are various analytic strategies that can be used on the data produced by this pipeline. Expermental analyses for the following measures can be performed in EEGLAB's [http://sccn.ucsd.edu/wiki/Chapter_01:_Multiple_Subject_Proccessing_Overview study structure], which requires splitting subject data into conditions, saved to separate files (detailed in Stage 3 wiki). 
+
+== Event-related potentials ==
+[http://sccn.ucsd.edu/wiki/Chapter_06:_Data_Averaging Event-related potentials] (ERPs).
+
+=== Mass Univariate ERP toolbox ===
+[http://openwetware.org/wiki/Mass_Univariate_ERP_Toolbox Toolbox] for mass univariate analysis of whole-scalp (channel-space) ERPs.
+
+=== Adaptive-factor adjustment (AFA) ===
+[https://erpinr.org/ AFA] performs frame-by-frame ERP analysis in a linear model framework. Can be used in complex multifactorial designs. Can be performed in channel-, IC-, or source-space ([http://projecteuclid.org/euclid.aoas/1458909914 Sheu et al., 2016]). 
+
+== Time/frequency (spectral) measures ==
+[http://sccn.ucsd.edu/wiki/Chapter_11:_Time/Frequency_decomposition Spectral measures]: event-related spectral pertubation (ERSP) and inter-trial coherence (ITC) ([http://sccn.ucsd.edu/~scott/ersp93.html Makeig, 1993]).
+
+== Source Information Flow Toolbox (SIFT) ==
+[http://sccn.ucsd.edu/wiki/SIFT SIFT] performs causal analyses of information flow across multiple sources of EEG activity. Can only be performed in IC-space (or ICA-based source-space).
+
+== Measure Projection Analysis ==
+[http://sccn.ucsd.edu/wiki/MPT Measure Projection Analysis] Projects ICs into source-space and clusters ICs/voxels by measure similarity. This is done within- and across-subjects, and can be used with many measures, such as ERP, ERSP, and SIFT.
+
+
+ 
+
+
