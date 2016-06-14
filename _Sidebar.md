@@ -2,7 +2,7 @@
 
 * #### [Main Page](https://github.com/kevmtan/EEGpipeline/wiki)
 
-* #### [ICA Background](https://github.com/kevmtan/EEGpipeline/wiki/Background)
+* #### [Theoretical Overview](https://github.com/kevmtan/EEGpipeline/wiki/Background)
 
 * #### [Installation & Setup](https://github.com/kevmtan/EEGpipeline/wiki/Installation-&-Setup)
 
