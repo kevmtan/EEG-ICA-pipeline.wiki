@@ -130,7 +130,7 @@ Source localization can be fully- or semi-automated. Procedures that can be done
 ::* After re-fitting, save the <code>EEG.dipfit</code> struct to a .mat file, this will be imported during Stage 3. 
 ::* Save the whole dataset: <code>File > Save current dataset as</code>
 
-:: Alternatively, dual-dipole ICs can be automatically identified using the fitTwoDipoles plugin ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016]). This is not yet implemented in the code; feel free to edit it to do so.
+:: Alternatively, dual-dipole ICs can be automatically identified using the fitTwoDipoles plugin ([http://link.springer.com/chapter/10.1007%2F978-3-319-32703-7_22 Piazza et al., 2016]). This is not yet implemented in the code; feel free to edit it to do so and add a branch to the git repo. 
 
 After completion, Stage 3 can be performed. 
 
