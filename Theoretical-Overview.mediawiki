@@ -2,7 +2,7 @@
 
 Neurogenic independent components (ICs) have been shown to arise from synchronous activity in distinct cortical and subcortical patches, despite ICA being blind to electrode locations and source conduction patterns ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). 
 
-The source anatomy of neurogenic EEG ICs can be accurately modeled using one or two (bilateral) equivalent dipoles. Moreover, equivalent dipole fitting of IC scalp projections results in much lower residual variance compared to fitting non-decomposed data (e.g. scalp topography of ERP components or condition contrasts), suggesting markedly improved localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]).
+The source anatomy of neurogenic EEG ICs can be accurately modeled using one or two (bilateral) equivalent dipoles. Moreover, equivalent dipole fitting of IC scalp projections often results in lower residual variance compared to fitting non-decomposed data (e.g. scalp topography of ERP components or condition contrasts), suggesting markedly improved localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]).
 
 Accurate source location may require EEG systems with at least 128 sensors, as the spatial [https://en.wikipedia.org/wiki/Nyquist_rate Nyquist rate] of the EEG signal is thought to be 128 points ([http://link.springer.com/article/10.3758%2FBF03209412 Srinivasan et al., 1998]). Increasing sensor count generally increases localization accuracy.
 
