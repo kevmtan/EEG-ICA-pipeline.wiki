@@ -1,6 +1,6 @@
 [https://en.wikipedia.org/wiki/Independent_component_analysis ICA] is a [https://en.wikipedia.org/wiki/Blind_signal_separation blind signal separation] technique that is widely used to decompose the contributions of neurogenic and artifactual sources of EEG activity (Delorme et al., [http://www.sciencedirect.com/science/article/pii/S1053811906011098 2007], [http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 2012]).
 
-Neurogenic EEG independent components (ICs) have been shown to arise from synchronous activity in distinct cortical and subcortical patches, despite ICA being blind to electrode locations and source conduction patterns ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). 
+Neurogenic independent components (ICs) have been shown to arise from synchronous activity in distinct cortical and subcortical patches, despite ICA being blind to electrode locations and source conduction patterns ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0105071 Głąbska et al., 2014]). 
 
 The source anatomy of neurogenic EEG ICs can be accurately modeled using one or two (bilateral) equivalent dipoles. Moreover, equivalent dipole fitting of IC scalp projections results in much lower residual variance compared to fitting non-decomposed data (e.g. scalp topography of ERP components or condition contrasts), suggesting markedly improved localization accuracy ([http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135 Delorme et al., 2012]).
 
